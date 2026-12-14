@@ -1,0 +1,123 @@
+PROJECT: TCP and TLS Network Packet Analysis
+AUTHOR: Kumar Sonal
+LAB ID: LAB-NET-004
+TOPIC: X.509 Server Certificate Analysis
+
+==================================================
+1. OBJECTIVE
+==================================================
+
+Investigate the identity, validity, fingerprint
+and Subject Alternative Name extension of the
+server certificate extracted from OpenSSL output.
+
+==================================================
+2. ACTUAL CERTIFICATE PROPERTIES
+==================================================
+
+Certificate blocks in server connection log: 4
+
+Subject:
+CN=example.com
+
+Issuer:
+C=US, O=SSL Corporation,
+CN=Cloudflare TLS Issuing ECC CA 3
+
+Serial number:
+77288510DF7E2B1D5B1EBC349A11DB61
+
+Not Before:
+Nov 24 23:48:34 2026 GMT
+
+Not After:
+Feb 22 23:53:08 2027 GMT
+
+Validity duration:
+Approximately 90 days.
+
+==================================================
+3. CERTIFICATE FINGERPRINT
+==================================================
+
+Algorithm: SHA-256
+
+Fingerprint:
+
+56:98:69:96:43:6E:5E:FD:8E:93:55:47:9C:92:C9:7A:C3:A5:C1:D2:56:99:78:32:39:67:4C:B4:4D:0C:52:20
+
+The fingerprint identifies the DER-encoded
+certificate using a 256-bit cryptographic digest.
+
+==================================================
+4. SUBJECT ALTERNATIVE NAMES
+==================================================
+
+DNS:example.com
+DNS:*.example.com
+
+The certificate contains an exact DNS identity
+and a wildcard DNS identity.
+
+The wildcard is expected to match eligible
+single-level subdomains of example.com.
+
+Independent hostname matching tests are pending.
+
+==================================================
+5. VALIDATION STATUS
+==================================================
+
+Certificate extraction: PASS
+Subject identification: PASS
+Issuer identification: PASS
+Serial number extraction: PASS
+Validity field extraction: PASS
+SHA-256 fingerprint extraction: PASS
+SAN extraction: PASS
+
+Previously performed live verification: PASS
+
+Individual transmitted chain inspection: PENDING
+Public key algorithm analysis: PENDING
+Certificate signature analysis: PENDING
+Negative hostname matching tests: PENDING
+
+==================================================
+6. SECURITY SIGNIFICANCE
+==================================================
+
+Certificate analysis supports TLS troubleshooting,
+certificate inventory management, infrastructure
+monitoring and security investigations.
+
+Certificate fingerprints assist with identification
+and comparison of certificate objects.
+
+Validity monitoring helps prevent unexpected
+certificate-related service interruptions.
+
+==================================================
+7. LIMITATIONS
+==================================================
+
+The certificate was extracted from a separate live
+OpenSSL connection, not the original PCAP.
+
+The certificate fingerprint does not independently
+establish trust.
+
+Revocation testing has not been performed.
+
+==================================================
+8. SUPPORTING EVIDENCE
+==================================================
+
+diagnostics/certificates/server-certificate-count.txt
+diagnostics/certificates/leaf-certificate-summary.txt
+diagnostics/certificates/certificate-san.txt
+diagnostics/certificates/leaf-certificate-detailed.txt
+
+==================================================
+END OF REPORT
+==================================================

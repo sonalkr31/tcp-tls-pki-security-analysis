@@ -1,0 +1,107 @@
+PROJECT: TCP and TLS Network Packet Analysis
+AUTHOR: Kumar Sonal
+TOPIC: Shell Variable Expansion and PCAP File Access
+
+==================================================
+1. OBJECTIVE
+==================================================
+
+Understand shell variable expansion, Linux file access
+permissions and the distinction between reading and
+executing a packet capture.
+
+==================================================
+2. SHELL VARIABLE DEFINITION
+==================================================
+
+PCAP="$HOME/Cybersecurity-Lab/01-Home-Lab/logs/day01-tcp-handshake.pcap"
+
+The variable stores the absolute path of the original
+TCP packet capture.
+
+==================================================
+3. OBSERVED FILE PERMISSIONS
+==================================================
+
+Command:
+
+ls -lh "$PCAP"
+
+Observed output:
+
+-rw------- 1 kumar kumar 19K Dec 10 02:36 /home/kumar/Cybersecurity-Lab/01-Home-Lab/logs/day01-tcp-handshake.pcap
+
+Permission mode: 600
+
+Owner permissions: Read and write.
+Group permissions: None.
+Other permissions: None.
+
+==================================================
+4. OBSERVED ERROR
+==================================================
+
+Command:
+
+"$PCAP"
+
+Observed output:
+
+bash: /home/kumar/Cybersecurity-Lab/01-Home-Lab/logs/day01-tcp-handshake.pcap: Permission denied
+
+==================================================
+5. ROOT CAUSE
+==================================================
+
+Bash expanded the shell variable at the command position
+and attempted to execute the packet capture as a program.
+
+The packet capture does not have execute permission and
+is intended to be processed as a data file.
+
+==================================================
+6. CORRECT COMMAND USAGE
+==================================================
+
+Display the stored path:
+
+echo "$PCAP"
+
+Inspect file metadata:
+
+ls -lh "$PCAP"
+
+Identify file format:
+
+file "$PCAP"
+
+Analyze packet capture:
+
+tshark -r "$PCAP"
+
+==================================================
+7. SECURITY CONSIDERATIONS
+==================================================
+
+No additional execute permission is required for offline
+packet analysis.
+
+The existing restrictive file permissions should remain
+unchanged.
+
+This error differs from the previously investigated
+AppArmor read access denial.
+
+The correct solution is to use the appropriate command,
+rather than weakening filesystem permissions.
+
+==================================================
+8. ADDITIONAL VALIDATION
+==================================================
+
+File metadata and shell access tests will be documented
+after reviewing the actual results.
+
+==================================================
+END OF REPORT
+==================================================

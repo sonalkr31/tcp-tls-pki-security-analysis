@@ -1,0 +1,146 @@
+PROJECT: TCP and TLS Network Packet Analysis
+AUTHOR: Kumar Sonal
+TOPIC: SNI and ALPN Analysis
+
+OBJECTIVE
+
+Investigate visible hostname and application
+protocol metadata in captured TLS Client Hello
+messages.
+
+ANALYSIS METHOD
+
+Filter TLS Client Hello messages using TShark.
+
+Extract:
+
+frame.number
+tcp.stream
+tls.handshake.extensions_server_name
+tls.handshake.extensions_alpn_str
+
+PREVIOUSLY VERIFIED FINDINGS
+
+TLS version: TLS 1.3
+Cipher suite: TLS_AES_256_GCM_SHA384
+Key establishment: X25519MLKEM768
+
+ACTUAL SNI AND ALPN RESULTS
+
+Awaiting practical output review.
+
+SECURITY SIGNIFICANCE
+
+Visible TLS metadata can support network security
+monitoring, traffic classification and investigations.
+
+LIMITATIONS
+
+Client-offered ALPN does not independently establish
+the server-selected application protocol.
+
+SNI does not establish server identity or prove
+that a destination is trustworthy.
+
+
+PROJECT: TCP and TLS Network Packet Analysis
+AUTHOR: Kumar Sonal
+LAB ID: LAB-NET-004
+TOPIC: SNI and ALPN Analysis
+
+==================================================
+1. OBJECTIVE
+==================================================
+
+Investigate visible hostname and application
+protocol metadata in captured TLS Client Hello
+messages.
+
+==================================================
+2. INVESTIGATION METHOD
+==================================================
+
+The original integrity-verified packet capture
+was analyzed using TShark.
+
+Display filter:
+
+tls.handshake.type == 1
+
+Extracted fields:
+
+frame.number
+tcp.stream
+tls.handshake.extensions_server_name
+tls.handshake.extensions_alpn_str
+
+==================================================
+3. ACTUAL OBSERVED RESULTS
+==================================================
+
+Frame   Stream   SNI           Offered ALPN
+5       0        example.com   http/1.1
+27      1        example.com   http/1.1
+
+Both Client Hello messages contained identical
+SNI and ALPN values.
+
+==================================================
+4. INTERPRETATION
+==================================================
+
+SNI identifies the requested hostname.
+
+ALPN advertises supported application protocols.
+
+The observed ALPN value is consistent with the
+original curl --http1.1 option.
+
+==================================================
+5. VALIDATION
+==================================================
+
+Client Hello identification: PASS
+SNI extraction: PASS
+ALPN extraction: PASS
+TCP stream correlation: PASS
+
+Server-selected ALPN: Not independently verified.
+
+==================================================
+6. SECURITY SIGNIFICANCE
+==================================================
+
+Visible TLS handshake metadata can support:
+
+- Encrypted network traffic classification.
+- SOC investigations.
+- Network forensics.
+- Detection engineering.
+- Application protocol troubleshooting.
+
+==================================================
+7. LIMITATIONS
+==================================================
+
+Client-offered ALPN does not independently
+establish the server-selected application protocol.
+
+In TLS 1.3, server-selected ALPN is carried in
+the encrypted Encrypted Extensions message.
+
+SNI does not establish server identity or prove
+that a destination is trustworthy.
+
+==================================================
+8. SUPPORTING EVIDENCE
+==================================================
+
+diagnostics/tls-sni-alpn.txt
+screenshots/11-tls-sni-alpn.png
+
+OVERALL METADATA EXTRACTION STATUS: PASS
+
+==================================================
+END OF REPORT
+==================================================

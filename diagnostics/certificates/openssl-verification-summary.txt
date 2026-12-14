@@ -1,0 +1,15 @@
+depth=3 C=US, O=SSL Corporation, CN=SSL.com TLS ECC Root CA 2022
+verify return:1
+depth=2 C=US, O=SSL Corporation, CN=SSL.com TLS Transit ECC CA R2
+verify return:1
+depth=1 C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing ECC CA 3
+verify return:1
+depth=0 CN=example.com
+verify return:1
+subject=CN=example.com
+issuer=C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing ECC CA 3
+Verification: OK
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+ALPN protocol: http/1.1
+Verify return code: 0 (ok)

@@ -1,0 +1,6 @@
+        Signature Algorithm: ecdsa-with-SHA256
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+    Signature Algorithm: ecdsa-with-SHA256

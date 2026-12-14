@@ -1,0 +1,170 @@
+PROJECT: TCP and TLS Network Packet Analysis
+AUTHOR: Kumar Sonal
+MODULE: Digital Certificates and Public Key Infrastructure
+
+OBJECTIVE
+
+Investigate TLS server authentication and certificate
+verification using OpenSSL.
+
+INVESTIGATION METHOD
+
+A new live TLS connection is established to example.com
+on TCP port 443.
+
+The connection explicitly requests TLS 1.3, provides SNI
+and enables hostname and certificate chain verification.
+
+The Ubuntu system CA bundle is used as the trust store.
+
+PREVIOUSLY VERIFIED PACKET CAPTURE FINDINGS
+
+TLS version: TLS 1.3
+Cipher suite: TLS_AES_256_GCM_SHA384
+Key establishment: X25519MLKEM768
+SNI: example.com
+Offered ALPN: http/1.1
+
+CURRENT LIVE CONNECTION RESULTS
+
+Certificate subject: Pending
+Certificate issuer: Pending
+Certificate chain: Pending
+Selected TLS version: Pending
+Selected cipher suite: Pending
+Selected ALPN: Pending
+Certificate verification: Pending
+
+PROJECT: TCP and TLS Network Packet Analysis
+AUTHOR: Kumar Sonal
+LAB ID: LAB-NET-004
+TOPIC: OpenSSL Certificate Chain and Hostname Verification
+
+==================================================
+1. OBJECTIVE
+==================================================
+
+Investigate TLS server authentication, certificate
+path validation and application protocol negotiation
+using a live OpenSSL connection.
+
+==================================================
+2. INVESTIGATION METHOD
+==================================================
+
+Destination: example.com
+TCP port: 443
+
+The OpenSSL connection explicitly requested TLS 1.3,
+provided the SNI hostname and enabled certificate
+chain and hostname verification.
+
+Trust bundle:
+
+/etc/ssl/certs/ca-certificates.crt
+
+==================================================
+3. VERIFIED CERTIFICATE CHAIN
+==================================================
+
+Depth 3 - Root CA:
+
+SSL.com TLS ECC Root CA 2022
+
+Depth 2 - Intermediate CA:
+
+SSL.com TLS Transit ECC CA R2
+
+Depth 1 - Issuing CA:
+
+Cloudflare TLS Issuing ECC CA 3
+
+Depth 0 - Leaf certificate:
+
+example.com
+
+All displayed verification callbacks returned 1.
+
+==================================================
+4. SERVER CERTIFICATE IDENTITY
+==================================================
+
+Subject:
+
+CN=example.com
+
+Issuer:
+
+C=US, O=SSL Corporation,
+CN=Cloudflare TLS Issuing ECC CA 3
+
+==================================================
+5. VERIFIED TLS PARAMETERS
+==================================================
+
+Protocol: TLS 1.3
+
+Cipher suite:
+TLS_AES_256_GCM_SHA384
+
+Selected ALPN:
+http/1.1
+
+Certificate verification:
+Verification: OK
+
+Verify return code:
+0 (ok)
+
+==================================================
+6. SECURITY VALIDATION
+==================================================
+
+TLS connection: PASS
+Certificate chain verification: PASS
+Hostname verification: PASS
+TLS 1.3 negotiation: PASS
+Cipher suite identification: PASS
+Selected ALPN identification: PASS
+
+==================================================
+7. COMPARISON WITH ORIGINAL PCAP
+==================================================
+
+The original packet capture and the new OpenSSL
+connection both identified TLS 1.3 and the
+TLS_AES_256_GCM_SHA384 cipher suite.
+
+The new OpenSSL connection additionally confirmed
+the selected ALPN value and certificate verification.
+
+==================================================
+8. LIMITATIONS
+==================================================
+
+The OpenSSL connection is a separate live connection.
+
+It does not establish which exact certificate was
+used during the original packet capture.
+
+The server-supplied certificate list must be
+distinguished from the validated certificate path.
+
+Certificate revocation was not independently tested.
+
+Detailed X.509 certificate fields and signature
+algorithms require further investigation.
+
+==================================================
+9. SUPPORTING EVIDENCE
+==================================================
+
+diagnostics/certificates/openssl-verification-summary.txt
+
+screenshots/16-openssl-certificate-verification.png
+
+OVERALL CERTIFICATE VERIFICATION STATUS: PASS
+
+==================================================
+END OF REPORT
+==================================================

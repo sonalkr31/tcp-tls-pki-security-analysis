@@ -1,0 +1,23 @@
+=== OPENSSL VERSION ===
+OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+built on: Wed Nov 25 06:06:07 2026 UTC
+platform: debian-arm64
+options:  bn(64,64)
+compiler: gcc -fPIC -pthread -Wa,--noexecstack -Wall -fzero-call-used-regs=used-gpr -Wa,--noexecstack -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/openssl-S0IgLK/openssl-3.5.5=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -mbranch-protection=standard -fdebug-prefix-map=/build/openssl-S0IgLK/openssl-3.5.5=/usr/src/openssl-3.5.5-1ubuntu3.8 -DOPENSSL_USE_NODELETE -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DZLIB -DZSTD -DNDEBUG -Wdate-time -D_FORTIFY_SOURCE=3
+OPENSSLDIR: "/usr/lib/ssl"
+ENGINESDIR: "/usr/lib/aarch64-linux-gnu/engines-3"
+MODULESDIR: "/usr/lib/aarch64-linux-gnu/ossl-modules"
+Seeding source: os-specific JITTER (3060300)
+CPUINFO: OPENSSL_armcap=0x8fd
+=== SYSTEM TIME ===
+2026-12-14T23:13:57+03:00
+=== TIME SYNCHRONIZATION ===
+               Local time: Mon 2026-12-14 23:13:57 MSK
+           Universal time: Mon 2026-12-14 20:13:57 UTC
+                 RTC time: Mon 2026-12-14 20:13:58
+                Time zone: Europe/Moscow (MSK, +0300)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+=== CA TRUST BUNDLE ===
+-rw-r--r-- 1 root root 164K Dec  2 02:23 /etc/ssl/certs/ca-certificates.crt

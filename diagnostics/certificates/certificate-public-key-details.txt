@@ -1,0 +1,9 @@
+Public-Key: (256 bit)
+pub:
+    04:2b:55:c7:96:a7:bc:4f:f5:f9:ea:a7:ee:97:a7:
+    0e:60:7a:3f:6f:39:4d:37:4b:4d:d2:26:3a:c9:88:
+    ff:1b:ff:86:f6:05:fc:ea:e5:5b:c3:b0:49:1e:fc:
+    9b:19:a8:2d:64:1c:2a:1e:23:b6:d4:12:47:a0:05:
+    f0:4e:84:5d:f7
+ASN1 OID: prime256v1
+NIST CURVE: P-256

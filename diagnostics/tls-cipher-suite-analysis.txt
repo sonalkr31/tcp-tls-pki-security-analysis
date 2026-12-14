@@ -1,0 +1,146 @@
+PROJECT: TCP and TLS Network Packet Analysis
+AUTHOR: Kumar Sonal
+LAB ID: LAB-NET-004
+TOPIC: TLS Cipher Suite Negotiation
+
+==================================================
+1. OBJECTIVE
+==================================================
+
+Identify client-advertised cipher suites and determine
+the cryptographic parameters selected by the server.
+
+==================================================
+2. INVESTIGATION METHOD
+==================================================
+
+The original integrity-verified packet capture was
+analyzed using TShark.
+
+Client Hello filter:
+
+tls.handshake.type == 1
+
+Server Hello filter:
+
+tls.handshake.type == 2
+
+Extracted fields:
+
+frame.number
+tcp.stream
+tls.handshake.ciphersuite
+tls.handshake.extensions.supported_version
+
+==================================================
+3. VERIFIED CLIENT CAPABILITIES
+==================================================
+
+Client Hello frames: 5 and 27
+TCP streams: 0 and 1
+
+Both Client Hello messages advertised identical lists
+of 30 cipher suites.
+
+Distribution:
+
+TLS 1.3 AEAD cipher suites: 3
+TLS 1.2 AEAD cipher suites: 11
+Older CBC cipher suites: 16
+
+Advertised TLS 1.3 cipher suites:
+
+0x1302: TLS_AES_256_GCM_SHA384
+0x1303: TLS_CHACHA20_POLY1305_SHA256
+0x1301: TLS_AES_128_GCM_SHA256
+
+==================================================
+4. ACTUAL SERVER HELLO RESULTS
+==================================================
+
+Frame   Stream   Selected Version   Cipher Suite
+8       0        0x0304             0x1302
+30      1        0x0304             0x1302
+
+Both connections selected TLS 1.3 with:
+
+TLS_AES_256_GCM_SHA384
+
+==================================================
+5. CRYPTOGRAPHIC PARAMETERS
+==================================================
+
+Protocol: TLS 1.3
+Cipher suite identifier: 0x1302
+Symmetric cipher: AES
+Encryption key length: 256 bits
+AES block size: 128 bits
+AES encryption rounds: 14
+Mode of operation: GCM
+Hash function: SHA-384
+Hash digest size: 384 bits
+
+AES-GCM provides authenticated encryption with
+associated data.
+
+SHA-384 is used for TLS key derivation and handshake
+transcript processing.
+
+==================================================
+6. SECURITY OBSERVATIONS
+==================================================
+
+Both connections selected a modern TLS 1.3 AEAD
+cipher suite.
+
+No CBC cipher suite was selected.
+
+No static RSA key transport was selected.
+
+No protocol version downgrade was observed.
+
+The presence of older cipher suites in Client Hello
+does not establish that the server supports them
+or that they were used during communication.
+
+==================================================
+7. VALIDATION STATUS
+==================================================
+
+Client cipher suite extraction: PASS
+Server cipher suite extraction: PASS
+Stream correlation: PASS
+TLS version confirmation: PASS
+Selected cipher suite identification: PASS
+
+Negotiated key establishment group: PENDING
+Certificate authentication analysis: PENDING
+Independent certificate trust verification: PENDING
+
+==================================================
+8. LIMITATIONS
+==================================================
+
+The investigation covers two captured connections.
+
+It does not constitute a complete remote server
+cryptographic configuration assessment.
+
+Encrypted application contents were not decrypted.
+
+==================================================
+9. SUPPORTING EVIDENCE
+==================================================
+
+diagnostics/client-cipher-suites.txt
+diagnostics/server-negotiated-parameters.txt
+diagnostics/tls-version-negotiation.txt
+
+Reference:
+
+IANA TLS Parameters Registry
+https://www.iana.org/assignments/tls-parameters
+
+==================================================
+END OF REPORT
+==================================================

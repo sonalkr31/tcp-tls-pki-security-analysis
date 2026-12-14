@@ -1,0 +1,5 @@
+frame.number	tcp.stream	tls.handshake.type	tls.handshake.extensions_key_share_group	tls.handshake.extensions_key_share_key_exchange_length
+5	0	1	4588,29	1216,32
+8	0	2	4588	1120
+27	1	1	4588,29	1216,32
+30	1	2	4588	1120

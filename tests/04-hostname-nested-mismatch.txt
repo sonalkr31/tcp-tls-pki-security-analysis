@@ -1,0 +1,1 @@
+Hostname dev.api.example.com does NOT match certificate

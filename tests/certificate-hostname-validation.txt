@@ -1,0 +1,123 @@
+PROJECT: TCP and TLS Network Packet Analysis
+AUTHOR: Kumar Sonal
+TEST SUITE: Certificate Hostname Validation
+
+OBJECTIVE
+
+Verify exact and wildcard hostname matching
+behavior using the extracted X.509 certificate.
+
+CERTIFICATE SAN
+
+DNS:example.com
+DNS:*.example.com
+
+TEST CASE TC-001
+
+Hostname: example.com
+Expected: Match
+Actual: Pending
+Status: PENDING
+
+TEST CASE TC-002
+
+Hostname: api.example.com
+Expected: Match
+Actual: Pending
+Status: PENDING
+
+TEST CASE TC-003
+
+Hostname: dev.api.example.com
+Expected: No match
+Actual: Pending
+Status: PENDING
+
+TEST CASE TC-004
+
+Hostname: example.org
+Expected: No match
+Actual: Pending
+Status: PENDING
+
+METHOD
+
+OpenSSL x509 -checkhost is used to evaluate
+hostname identity matching locally.
+
+LIMITATIONS
+
+These tests evaluate hostname matching only.
+
+They do not independently establish certificate
+chain trust, revocation status or successful
+TLS connection authentication.
+
+SUPPORTING EVIDENCE
+
+tests/02-hostname-exact-match.txt
+tests/03-hostname-wildcard-match.txt
+tests/04-hostname-nested-mismatch.txt
+tests/05-hostname-domain-mismatch.txt
+
+PROJECT: TCP and TLS Network Packet Analysis
+AUTHOR: Kumar Sonal
+TEST SUITE: Certificate Hostname Validation
+
+OBJECTIVE
+
+Verify exact and wildcard hostname matching using
+the extracted X.509 server certificate.
+
+CERTIFICATE CRYPTOGRAPHIC PROPERTIES
+
+Signature algorithm: ecdsa-with-SHA256
+Public key algorithm: id-ecPublicKey
+Public key size: 256 bits
+Named curve: prime256v1
+NIST curve: P-256
+
+CERTIFICATE SAN
+
+DNS:example.com
+DNS:*.example.com
+
+TEST RESULTS
+
+TC-001: Exact hostname
+Hostname: example.com
+Expected: Match
+Actual: Match
+Status: PASS
+
+TC-002: Wildcard hostname
+Hostname: api.example.com
+Expected: Match
+Actual: Match
+Status: PASS
+
+TC-003: Nested subdomain
+Hostname: dev.api.example.com
+Expected: No match
+Actual: No match
+Status: PASS
+
+TC-004: Unrelated domain
+Hostname: example.org
+Expected: No match
+Actual: No match
+Status: PASS
+
+SUMMARY
+
+Total tests: 4
+Passed: 4
+Failed: 0
+
+LIMITATIONS
+
+These local tests validate hostname matching.
+They do not independently establish certificate
+chain trust or revocation status.
+
+OVERALL TEST STATUS: PASS

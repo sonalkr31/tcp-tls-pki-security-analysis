@@ -1,0 +1,65 @@
+# Raw packet captures
+*.pcap
+*.pcapng
+*.pcap.gz
+*.pcapng.gz
+
+# Cryptographic private keys
+*.key
+*.pem
+*.p12
+*.pfx
+
+# TLS session secrets
+*keylog*
+SSLKEYLOGFILE
+
+# Credentials
+.env
+.env.*
+credentials.json
+secrets.json
+
+# Private evidence
+private/
+raw-evidence/
+unsanitized/
+
+# Temporary and operating system files
+*.tmp
+.DS_Store
+__pycache__/
+
+
+# Sensitive network captures
+*.pcap
+*.pcapng
+*.cap
+
+# Cryptographic private keys and secrets
+*.key
+*.p12
+*.pfx
+*.pem
+*keylog*
+.env
+.env.*
+private/
+secrets/
+
+# Raw TLS connection logs
+20-openssl-tls-connection.txt
+
+# Python temporary files
+__pycache__/
+*.pyc
+.venv/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary and backup files
+*.bak
+*.tmp
+*~

@@ -1,0 +1,140 @@
+PROJECT: TCP and TLS Network Packet Analysis
+AUTHOR: Kumar Sonal
+LAB ID: LAB-NET-004
+TOPIC: Hybrid Post-Quantum Key Share Length Validation
+
+==================================================
+1. OBJECTIVE
+==================================================
+
+Verify the expected cryptographic key share sizes
+of X25519MLKEM768 against actual captured TLS traffic.
+
+==================================================
+2. INVESTIGATION METHOD
+==================================================
+
+The original integrity-verified PCAP was analyzed
+using TShark structured field extraction.
+
+Relevant fields:
+
+frame.number
+tcp.stream
+tls.handshake.type
+tls.handshake.extensions_key_share_group
+tls.handshake.extensions_key_share_key_exchange_length
+
+==================================================
+3. ACTUAL OBSERVED RESULTS
+==================================================
+
+Frame   Stream   Type   Group       Length
+5       0        1      4588,29     1216,32
+8       0        2      4588        1120
+27      1        1      4588,29     1216,32
+30      1        2      4588        1120
+
+Group identifiers:
+
+4588: X25519MLKEM768
+29: X25519
+
+All lengths are expressed in bytes.
+
+==================================================
+4. THEORETICAL CALCULATIONS
+==================================================
+
+Hybrid client key share:
+
+ML-KEM-768 encapsulation key: 1184 bytes
+X25519 public key: 32 bytes
+Total: 1216 bytes
+
+Hybrid server key share:
+
+ML-KEM-768 ciphertext: 1088 bytes
+X25519 public key: 32 bytes
+Total: 1120 bytes
+
+==================================================
+5. VALIDATION RESULTS
+==================================================
+
+Hybrid client key share:
+Expected: 1216 bytes
+Observed: 1216 bytes
+Status: PASS
+
+Hybrid server key share:
+Expected: 1120 bytes
+Observed: 1120 bytes
+Status: PASS
+
+Standalone X25519 client key share:
+Expected: 32 bytes
+Observed: 32 bytes
+Status: PASS
+
+Consistency across both connections: PASS
+
+==================================================
+6. NETWORK OVERHEAD ANALYSIS
+==================================================
+
+Compared with conventional 32-byte X25519 shares:
+
+Hybrid client share: 38 times larger.
+Hybrid server share: 35 times larger.
+
+Additional client share size: 1184 bytes.
+Additional server share size: 1088 bytes.
+
+Combined additional data: 2272 bytes when comparing
+one hybrid share pair with one classical share pair.
+
+This comparison excludes TLS extension headers,
+additional offered key shares and transport overhead.
+
+==================================================
+7. SECURITY SIGNIFICANCE
+==================================================
+
+The investigation confirms the expected key share
+sizes of hybrid post-quantum key establishment
+within the captured TLS 1.3 connections.
+
+Larger cryptographic messages are an important
+consideration during post-quantum migration.
+
+==================================================
+8. LIMITATIONS
+==================================================
+
+No actual session secrets or private keys were
+recovered.
+
+No controlled performance benchmark comparing
+classical and hybrid TLS was conducted.
+
+The results describe key share lengths rather
+than total TLS handshake overhead.
+
+==================================================
+9. SUPPORTING EVIDENCE
+==================================================
+
+diagnostics/tls-key-share-lengths.txt
+screenshots/13-tls-hybrid-key-share-lengths.png
+
+Reference:
+
+NIST FIPS 203
+https://csrc.nist.gov/pubs/fips/203/final
+
+OVERALL VALIDATION STATUS: PASS
+
+==================================================
+END OF REPORT
+==================================================

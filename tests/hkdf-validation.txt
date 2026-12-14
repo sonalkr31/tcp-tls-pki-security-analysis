@@ -1,0 +1,128 @@
+PROJECT: TCP and TLS Network Packet Analysis
+AUTHOR: Kumar Sonal
+LAB ID: LAB-NET-004
+TEST: HKDF-SHA384 Key Derivation Validation
+
+==================================================
+1. OBJECTIVE
+==================================================
+
+Demonstrate generic HKDF extraction and expansion
+using deterministic synthetic cryptographic inputs.
+
+==================================================
+2. IMPLEMENTATION
+==================================================
+
+Programming language: Python 3
+
+Libraries:
+hashlib
+hmac
+
+Hash function: SHA-384
+
+Script:
+scripts/hkdf_sha384_demo.py
+
+==================================================
+3. EXPECTED AND OBSERVED RESULTS
+==================================================
+
+Classical input:
+Expected: 32 bytes
+Observed: 32 bytes
+Status: PASS
+
+Post-quantum input:
+Expected: 32 bytes
+Observed: 32 bytes
+Status: PASS
+
+Combined input:
+Expected: 64 bytes
+Observed: 64 bytes
+Status: PASS
+
+Pseudorandom key:
+Expected: 48 bytes
+Observed: 48 bytes
+Status: PASS
+
+Client demonstration key:
+Expected: 32 bytes
+Observed: 32 bytes
+Status: PASS
+
+Server demonstration key:
+Expected: 32 bytes
+Observed: 32 bytes
+Status: PASS
+
+==================================================
+4. GENERATED DEMONSTRATION VALUES
+==================================================
+
+Client demonstration key:
+
+3a241ceae3a365e2d77f46a3fe93f978456ab1f416cea071b6648c40d1338c7d
+
+Server demonstration key:
+
+50cc54454881b7196c55f3aeb5e1d5235fbb471149425d07b1b5301e02392184
+
+These values were generated using deterministic
+synthetic inputs and are not real session secrets.
+
+==================================================
+5. VALIDATION
+==================================================
+
+Key separation test: PASS
+Length validation: PASS
+Independent output comparison: PASS
+
+The two derived keys are different despite being
+derived from the same pseudorandom key.
+
+An independent calculation reproduced both
+demonstration keys exactly.
+
+==================================================
+6. SECURITY SIGNIFICANCE
+==================================================
+
+The experiment illustrates the use of HKDF for
+deriving appropriately sized cryptographic keys
+and separating keys through contextual information.
+
+==================================================
+7. LIMITATIONS
+==================================================
+
+This implementation is educational.
+
+It does not recover real TLS session secrets,
+implement the complete TLS 1.3 key schedule,
+or constitute production cryptographic software.
+
+Full RFC conformance testing was not performed.
+
+==================================================
+8. SUPPORTING EVIDENCE
+==================================================
+
+scripts/hkdf_sha384_demo.py
+diagnostics/hkdf-sha384-results.txt
+screenshots/14-hkdf-sha384-key-derivation.png
+
+Reference:
+
+RFC 5869
+https://www.rfc-editor.org/rfc/rfc5869
+
+OVERALL DEMONSTRATION STATUS: PASS
+
+==================================================
+END OF REPORT
+==================================================

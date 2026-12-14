@@ -1,0 +1,76 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            77:28:85:10:df:7e:2b:1d:5b:1e:bc:34:9a:11:db:61
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing ECC CA 3
+        Validity
+            Not Before: Nov 24 23:48:34 2026 GMT
+            Not After : Feb 22 23:53:08 2027 GMT
+        Subject: CN=example.com
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:2b:55:c7:96:a7:bc:4f:f5:f9:ea:a7:ee:97:a7:
+                    0e:60:7a:3f:6f:39:4d:37:4b:4d:d2:26:3a:c9:88:
+                    ff:1b:ff:86:f6:05:fc:ea:e5:5b:c3:b0:49:1e:fc:
+                    9b:19:a8:2d:64:1c:2a:1e:23:b6:d4:12:47:a0:05:
+                    f0:4e:84:5d:f7
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Authority Key Identifier: 
+                83:03:FD:E7:F6:F5:4A:4D:15:41:F4:ED:22:16:D3:32:0A:3E:CA:66
+            Authority Information Access: 
+                CA Issuers - URI:http://i.cf-i.ssl.com/Cloudflare-TLS-I-E3.cer
+                OCSP - URI:http://o.cf-i.ssl.com
+            X509v3 Subject Alternative Name: 
+                DNS:example.com, DNS:*.example.com
+            X509v3 Certificate Policies: 
+                Policy: 2.23.140.1.2.1
+                Policy: 1.3.6.1.4.1.38064.1.3.1.1
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 CRL Distribution Points: 
+                Full Name:
+                  URI:http://c.cf-i.ssl.com/ae801ed1c55bb579d79208b0d772acfb8cc3a208.crl
+
+            X509v3 Key Usage: critical
+                Digital Signature
+            1.3.6.1.4.1.44363.44: 
+                ..
+            CT Precertificate SCTs: 
+                Signed Certificate Timestamp:
+                    Version   : v1 (0x0)
+                    Log ID    : 46:A2:39:67:C6:0D:B6:46:87:C6:6F:3D:F9:99:94:76:
+                                93:A6:A6:11:20:84:57:D5:55:E7:E3:D0:A1:D9:B6:46
+                    Timestamp : Nov 24 23:58:35.393 2026 GMT
+                    Extensions: none
+                    Signature : ecdsa-with-SHA256
+                                30:45:02:21:00:9A:31:5C:41:09:43:AB:D7:1A:4B:0C:
+                                81:68:5F:9F:98:25:A1:7E:8D:2B:E9:23:63:11:7C:F4:
+                                9C:40:27:2E:29:02:20:1F:94:D0:A5:BC:2D:76:F2:92:
+                                CE:F2:97:64:F4:D6:A6:44:48:BF:3B:1F:15:E3:8F:80:
+                                C2:E1:33:23:11:F5:DB
+                Signed Certificate Timestamp:
+                    Version   : v1 (0x0)
+                    Log ID    : 1C:9F:68:2C:E9:FA:F0:45:69:50:F8:1B:96:8A:87:DD:
+                                DB:32:10:D8:4C:E6:C8:B2:E3:82:52:4A:C4:CF:59:9F
+                    Timestamp : Nov 24 23:58:35.416 2026 GMT
+                    Extensions: none
+                    Signature : ecdsa-with-SHA256
+                                30:46:02:21:00:D4:9D:F9:4A:65:3C:DA:1A:E3:BB:2B:
+                                C9:D2:3D:D8:04:FF:82:FD:DF:BA:4F:78:FB:95:DA:8E:
+                                A8:8C:FD:38:2F:02:21:00:BE:6E:4F:F3:DC:E9:2E:4D:
+                                D3:AC:01:C6:47:18:51:35:D2:1C:AB:07:F7:1A:11:8B:
+                                0D:D8:C0:2B:52:28:71:8B
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:45:02:20:68:66:bd:6f:e1:6e:3c:7a:54:44:89:e5:88:d6:
+        92:25:07:26:f1:a4:39:60:fb:4c:76:dd:b2:45:bb:46:e4:4a:
+        02:21:00:ef:b2:65:cf:b4:e8:07:77:70:7c:d2:5a:ac:57:ef:
+        e8:ca:61:fe:22:d0:1c:c6:a0:4a:95:d3:31:1c:79:eb:e5

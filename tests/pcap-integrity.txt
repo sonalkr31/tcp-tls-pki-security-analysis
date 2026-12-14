@@ -1,0 +1,23 @@
+PROJECT: TCP and TLS Network Packet Analysis
+AUTHOR: Kumar Sonal
+TEST ID: LAB-NET-004-TC-001
+
+Objective:
+Verify the integrity of the original TCP packet capture before performing TLS protocol analysis.
+
+Method:
+Compare the current SHA-256 checksum against the previously recorded checksum using sha256sum -c.
+
+Expected result:
+The original packet capture matches its recorded checksum.
+
+Actual result:
+The checksum verification completed successfully.
+
+Test status: PASS
+
+Security significance:
+The original packet capture matches its previously recorded cryptographic fingerprint.
+
+Limitations:
+Checksum verification does not independently establish evidence authenticity or a complete chain of custody.day01-tcp-handshake.pcap: OK

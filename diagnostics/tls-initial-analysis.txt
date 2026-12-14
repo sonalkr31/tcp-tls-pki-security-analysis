@@ -1,0 +1,133 @@
+PROJECT: TCP and TLS Network Packet Analysis
+AUTHOR: Kumar Sonal
+LAB ID: LAB-NET-004
+MODULE: Initial TLS Packet Analysis
+
+==================================================
+1. OBJECTIVE
+==================================================
+
+Identify TLS communication within an existing TCP packet
+capture and investigate visible handshake messages.
+
+==================================================
+2. EVIDENCE INTEGRITY
+==================================================
+
+Command:
+
+sha256sum -c day01-tcp-handshake.sha256
+
+Observed result:
+
+day01-tcp-handshake.pcap: OK
+
+Status: PASS
+
+The original packet capture matches its previously
+recorded SHA-256 checksum.
+
+==================================================
+3. ANALYSIS METHOD
+==================================================
+
+Command:
+
+tshark -r ../../logs/day01-tcp-handshake.pcap -Y tls
+
+The TLS display filter selects frames containing
+recognized TLS protocol information.
+
+The original PCAP remains unchanged.
+
+==================================================
+4. VERIFIED RESULTS
+==================================================
+
+Original TCP frames: 44
+TCP connections: 2
+TLS-matching frames: 16
+Other TCP frames: 28
+
+Percentage of TLS-matching frames: 36.36%
+
+Client Hello messages: 2
+Server Hello messages: 2
+
+Client IP: 10.0.2.15
+Server endpoint: 104.20.23.154
+Destination port: 443
+Observed SNI: example.com
+
+Connection 1 TLS frames:
+4, 5, 8, 10, 12, 13, 16, 17
+
+Connection 2 TLS frames:
+26, 27, 30, 32, 34, 35, 38, 39
+
+==================================================
+5. PROTOCOL VERSION OBSERVATION
+==================================================
+
+Client Hello summary label: TLSv1.2
+Server Hello summary label: TLSv1.3
+
+TLS 1.3 retains legacy version fields for compatibility.
+
+The Supported Versions extension must be examined
+to verify the offered and selected protocol versions.
+
+==================================================
+6. HELLO RESPONSE TIMING
+==================================================
+
+Connection 1:
+
+Client Hello: 0.061229 seconds
+Server Hello: 0.124333 seconds
+Observed interval: 63.104 milliseconds
+
+Connection 2:
+
+Client Hello: 21.549122 seconds
+Server Hello: 21.610437 seconds
+Observed interval: 61.315 milliseconds
+
+Mean observed interval: 62.210 milliseconds
+
+These measurements represent guest-observed Hello
+response intervals, not complete TLS handshake durations.
+
+==================================================
+7. SECURITY OBSERVATIONS
+==================================================
+
+Encrypted TLS records were observed.
+
+Visible TLS metadata included the requested hostname,
+packet timing, IP addresses and frame lengths.
+
+The exact encrypted plaintext contents cannot be
+determined from the available packet summary.
+
+Some observed frame lengths exceeded conventional
+Ethernet MTU values. Virtual networking and offloading
+are possible explanations requiring further investigation.
+
+==================================================
+8. VALIDATION STATUS
+==================================================
+
+Source PCAP integrity: PASS
+TLS packet identification: PASS
+Client Hello identification: PASS
+Server Hello identification: PASS
+
+Detailed protocol version extraction: PENDING
+Cipher suite extraction: PENDING
+Key exchange analysis: PENDING
+Certificate analysis: PENDING
+
+==================================================
+END OF REPORT
+==================================================

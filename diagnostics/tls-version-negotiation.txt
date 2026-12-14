@@ -1,0 +1,124 @@
+PROJECT: TCP and TLS Network Packet Analysis
+AUTHOR: Kumar Sonal
+LAB ID: LAB-NET-004
+TOPIC: TLS Protocol Version Negotiation
+
+==================================================
+1. OBJECTIVE
+==================================================
+
+Identify the actual negotiated TLS protocol version
+and distinguish it from legacy compatibility fields.
+
+==================================================
+2. INVESTIGATION METHOD
+==================================================
+
+The original integrity-verified packet capture was
+analyzed using TShark display filters and structured
+protocol field extraction.
+
+Client Hello filter:
+
+tls.handshake.type == 1
+
+Server Hello filter:
+
+tls.handshake.type == 2
+
+==================================================
+3. ACTUAL CLIENT HELLO RESULTS
+==================================================
+
+Frame   Stream   Legacy Version   Supported Versions
+5       0        0x0303           0x0304,0x0303
+27      1        0x0303           0x0304,0x0303
+
+Interpretation:
+
+Both Client Hello messages advertised TLS 1.3 and
+TLS 1.2.
+
+The legacy handshake version field contained 0x0303.
+
+==================================================
+4. ACTUAL SERVER HELLO RESULTS
+==================================================
+
+Frame   Stream   Legacy Version   Selected Version
+8       0        0x0303           0x0304
+30      1        0x0303           0x0304
+
+Interpretation:
+
+Both Server Hello messages selected TLS 1.3.
+
+The legacy version fields remained set to 0x0303
+for protocol compatibility.
+
+==================================================
+5. VERIFIED FINDINGS
+==================================================
+
+TCP connections analyzed: 2
+Client Hello messages: 2
+Server Hello messages: 2
+
+Client-supported protocols:
+TLS 1.3 and TLS 1.2
+
+Selected protocol:
+TLS 1.3 in both connections.
+
+Protocol downgrade:
+Not observed in the analyzed connections.
+
+==================================================
+6. SECURITY SIGNIFICANCE
+==================================================
+
+Legacy TLS version fields must not be interpreted
+as the actual negotiated protocol without examining
+the Supported Versions extension.
+
+Correct interpretation prevents false security
+findings during network monitoring, vulnerability
+assessments and protocol compliance investigations.
+
+==================================================
+7. VALIDATION
+==================================================
+
+Client version extraction: PASS
+Server version extraction: PASS
+Stream correlation: PASS
+TLS 1.3 selection confirmation: PASS
+
+Overall validation status: PASS
+
+==================================================
+8. LIMITATIONS
+==================================================
+
+The analysis covers two captured TCP connections.
+
+It does not establish the complete protocol
+configuration of the remote server or constitute
+a comprehensive downgrade resistance assessment.
+
+==================================================
+9. SUPPORTING EVIDENCE
+==================================================
+
+diagnostics/client-supported-versions.txt
+diagnostics/server-selected-version.txt
+screenshots/06-client-supported-versions.png
+screenshots/09-server-selected-version.png
+
+Reference:
+RFC 8446, Section 4.2.1 — Supported Versions
+https://www.rfc-editor.org/rfc/rfc8446#section-4.2.1
+
+==================================================
+END OF REPORT
+==================================================

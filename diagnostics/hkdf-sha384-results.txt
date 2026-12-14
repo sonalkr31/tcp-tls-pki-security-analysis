@@ -1,0 +1,11 @@
+=== HKDF-SHA384 EDUCATIONAL DEMO ===
+Classical secret length: 32
+Post-quantum secret length: 32
+Combined secret length: 64
+PRK length: 48
+Client key length: 32
+Server key length: 32
+Client demo key: 3a241ceae3a365e2d77f46a3fe93f978456ab1f416cea071b6648c40d1338c7d
+Server demo key: 50cc54454881b7196c55f3aeb5e1d5235fbb471149425d07b1b5301e02392184
+Key separation test: PASS
+Length validation: PASS
